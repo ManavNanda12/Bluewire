@@ -25,8 +25,10 @@
               }
             ],
             "styles": [
-              "src/styles.css"
-            ]
+              "src/styles.css",
+              "node_modules/ngx-toastr/toastr.css"
+            ],
+            "outputPath": "dist/bluewire"
           },
           "configurations": {
             "production": {
