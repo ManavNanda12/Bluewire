@@ -1,0 +1,166 @@
+.audio-bluetooth-container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .volume-section {
+    margin-bottom: 32px;
+  }
+
+  .volume-control {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .volume-slider {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: #ddd;
+    outline: none;
+  }
+
+  .volume-display {
+    min-width: 40px;
+    font-weight: bold;
+    color: #333;
+  }
+
+  .devices-section, .bluetooth-section {
+    margin-bottom: 32px;
+  }
+
+  .refresh-btn, .scan-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 16px;
+  }
+
+  .device-list, .bluetooth-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .device-item, .bluetooth-device-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border: 2px solid #f0f0f0;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+
+  .device-item:hover, .bluetooth-device-item:hover {
+    border-color: #007bff;
+  }
+
+  .bluetooth-device {
+    border-color: #17a2b8;
+  }
+
+  .default-device {
+    border-color: #28a745;
+    background-color: #f8fff9;
+  }
+
+  .connected {
+    border-color: #28a745;
+    background-color: #f8fff9;
+  }
+
+  .device-info, .bluetooth-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .device-icon, .bluetooth-icon {
+    font-size: 24px;
+  }
+
+  .device-details, .bluetooth-details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .device-name, .bluetooth-name {
+    font-weight: bold;
+    color: #333;
+  }
+
+  .device-type, .bluetooth-status {
+    font-size: 14px;
+    color: #666;
+  }
+
+  .bluetooth-badge, .default-badge {
+    background: #17a2b8;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-left: 8px;
+  }
+
+  .default-badge {
+    background: #28a745;
+  }
+
+  .device-actions, .bluetooth-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .set-default-btn, .test-btn, .connect-btn, .disconnect-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .set-default-btn {
+    background: #28a745;
+    color: white;
+  }
+
+  .set-default-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+  }
+
+  .test-btn {
+    background: #ffc107;
+    color: #212529;
+  }
+
+  .connect-btn {
+    background: #007bff;
+    color: white;
+  }
+
+  .disconnect-btn {
+    background: #dc3545;
+    color: white;
+  }
+
+  h2, h3 {
+    color: #333;
+    margin-bottom: 16px;
+  }

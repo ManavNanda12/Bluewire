@@ -1,12 +1,105 @@
-<!-- bluetooth.component.html -->
-<button (click)="scanDevices()">Scan Bluetooth Devices</button>
+<div class="audio-bluetooth-container">
+  <div class="card">
+    <h2>🎵 Audio Device Manager</h2>
+    
+    <!-- Volume Control -->
+    <div class="volume-section">
+      <h3>System Volume</h3>
+      <div class="volume-control">
+        <span>🔈</span>
+        <input 
+          type="range" 
+          min="0" 
+          max="100" 
+          [(ngModel)]="currentVolume"
+          (input)="onVolumeChange($event)"
+          class="volume-slider">
+        <span>🔊</span>
+        <span class="volume-display">{{currentVolume}}%</span>
+      </div>
+    </div>
 
-<ul>
-  <li *ngFor="let device of devices">
-    {{ device.name || 'Unnamed' }} - {{ device.id }}
-    <button (click)="connectDevice(device.id)">Connect</button>
-    <button (click)="disconnectDevice()">Disconnect</button>
-  </li>
-</ul>
+    <!-- Audio Devices List -->
+    <div class="devices-section">
+      <h3>Available Audio Devices</h3>
+      <button (click)="refreshDevices()" class="refresh-btn">🔄 Refresh Devices</button>
+      
+      <div class="device-list">
+        <div 
+          *ngFor="let device of audioDevices" 
+          class="device-item"
+          [class.bluetooth-device]="device.isBluetoothDevice"
+          [class.default-device]="device.isDefault">
+          
+          <div class="device-info">
+            <span class="device-icon">
+              {{device.isBluetoothDevice ? '🎧' : (device.kind === 'audiooutput' ? '🔊' : '🎤')}}
+            </span>
+            <div class="device-details">
+              <div class="device-name">{{device.label}}</div>
+              <div class="device-type">
+                {{device.kind}} 
+                <span *ngIf="device.isBluetoothDevice" class="bluetooth-badge">Bluetooth</span>
+                <span *ngIf="device.isDefault" class="default-badge">Default</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="device-actions">
+            <button 
+              (click)="setAsDefault(device)" 
+              class="set-default-btn"
+              [disabled]="device.isDefault">
+              Set Default
+            </button>
+            <button 
+              (click)="testDevice(device)" 
+              class="test-btn">
+              Test
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-
+    <!-- Bluetooth Devices -->
+    <div class="bluetooth-section">
+      <h3>Bluetooth Audio Devices</h3>
+      <button (click)="scanBluetoothDevices()" class="scan-btn">🔍 Scan Bluetooth</button>
+      
+      <div class="bluetooth-list">
+        <div 
+          *ngFor="let device of bluetoothDevices" 
+          class="bluetooth-device-item"
+          [class.connected]="device.connected">
+          
+          <div class="bluetooth-info">
+            <span class="bluetooth-icon">🎧</span>
+            <div class="bluetooth-details">
+              <div class="bluetooth-name">{{device.name}}</div>
+              <div class="bluetooth-status">
+                {{device.connected ? 'Connected' : 'Available'}} 
+                • {{device.audioProfile || 'Audio'}}
+              </div>
+            </div>
+          </div>
+          
+          <div class="bluetooth-actions">
+            <button 
+              *ngIf="!device.connected"
+              (click)="connectBluetoothDevice(device)" 
+              class="connect-btn">
+              Connect
+            </button>
+            <button 
+              *ngIf="device.connected"
+              (click)="disconnectBluetoothDevice(device)" 
+              class="disconnect-btn">
+              Disconnect
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

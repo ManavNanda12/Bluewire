@@ -21,7 +21,10 @@
     "@angular/platform-browser": "^20.0.0",
     "@angular/router": "^20.0.0",
     "@electron/remote": "^2.1.3",
+    "@types/web-bluetooth": "^0.0.21",
+    "loudness": "^0.4.2",
     "ngx-toastr": "^19.1.0",
+    "node-windows-audio-manager-switcher": "^1.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
